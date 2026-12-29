@@ -453,16 +453,31 @@ function ProjectShowcase() {
             Load a video or bring a transcript, ask a question, then open the timestamped evidence behind the answer.
           </p>
         </div>
-        <a
-          className="story-repo-link"
-          href="https://github.com/pranavwagh970/youtube-chatbot-rag"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <Github size={18} aria-hidden="true" />
-          Explore source code
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <div className="story-actions">
+          <a
+            className="story-repo-link"
+            href="https://github.com/pranavwagh970/youtube-chatbot-rag"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <Github size={18} aria-hidden="true" />
+            Explore source code
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a
+            className="story-video-link"
+            href="https://youtu.be/aircAruvnKk"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <PlayCircle size={19} aria-hidden="true" />
+            <span>
+              <strong>Watch source video</strong>
+              <small>3Blue1Brown · YouTube</small>
+            </span>
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <div className="story-tech" aria-label="Project technologies">

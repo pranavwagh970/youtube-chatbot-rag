@@ -115,6 +115,7 @@ button:disabled {
 
 .topbar-links a:hover,
 .story-repo-link:hover,
+.story-video-link:hover,
 .delivery-strip > a:hover {
   color: #115e59;
   text-decoration: underline;
@@ -637,6 +638,44 @@ button:disabled {
   text-decoration: none;
 }
 
+.story-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-video-link {
+  align-items: center;
+  background: #e8f6f3;
+  border: 1px solid #b9ded7;
+  border-radius: 8px;
+  color: #0f766e;
+  display: inline-flex;
+  font-size: 0.86rem;
+  font-weight: 780;
+  gap: 9px;
+  min-height: 48px;
+  padding: 5px 12px;
+  text-decoration: none;
+}
+
+.story-video-link > span {
+  display: grid;
+  gap: 2px;
+}
+
+.story-video-link strong {
+  color: #115e59;
+  font-size: 0.82rem;
+}
+
+.story-video-link small {
+  color: #4f706b;
+  font-size: 0.69rem;
+  font-weight: 680;
+}
+
 .story-tech {
   border-bottom: 1px solid #e8edf3;
   display: flex;
@@ -883,6 +922,15 @@ button:disabled {
   .story-hero {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .story-actions {
+    width: 100%;
+  }
+
+  .story-repo-link,
+  .story-video-link {
+    justify-content: center;
   }
 
   .metric-grid {
