@@ -60,7 +60,12 @@ function App() {
     setIsLoadingStored(true);
     try {
       const result = await request("/api/videos");
-      setStoredVideos(result.videos || []);
+      const videos = result.videos || [];
+      setStoredVideos(videos);
+      const demoVideo = videos.find((storedVideo) => storedVideo.video_id === "aircAruvnKk");
+      if (demoVideo && !video) {
+        selectStoredVideo(demoVideo);
+      }
     } catch {
       setStoredVideos([]);
     } finally {

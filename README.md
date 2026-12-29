@@ -95,11 +95,16 @@ POST /api/chat
 
 The app saves each indexed transcript under `backend/storage/indexes/<video_id>`. The frontend shows these stored sources so a user can select one and ask questions without loading it again.
 
-For a deployed demo, load at least one video once after deployment so it appears in the stored-video picker. If the backend uses ephemeral storage, add a persistent disk/volume for `INDEX_DIR`.
+Visitor-added videos are saved under `INDEX_DIR`. Add a persistent disk or volume if you want those additional indexes to survive backend restarts in a deployment.
 
-This repo includes one pre-indexed demo video so the deployed app can work even when YouTube blocks transcript requests from cloud hosts:
+## Preloaded recruiter demo
+
+The backend ships with a compact FAISS index for the public demo video below. At startup, it copies the tracked index into `INDEX_DIR` when that video is not already indexed. The frontend selects it automatically, so a visitor can open the app and start asking questions without entering a URL or uploading a transcript.
 
 ```text
-aircAruvnKk - But what is a neural network? | Deep learning chapter 1
+https://youtu.be/aircAruvnKk
+But what is a neural network? | Deep learning chapter 1
 ```
+
+The demo index source files are in `backend/demo_data/aircAruvnKk`. Other videos indexed by visitors are saved under `INDEX_DIR` and are not added to the repository.
 

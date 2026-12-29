@@ -1,5 +1,7 @@
 import hashlib
 import logging
+import shutil
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,6 +34,30 @@ if configure_langsmith(settings):
 elif settings.langsmith_tracing:
     logging.getLogger(__name__).warning("LangSmith tracing was requested but no API key is configured; tracing is disabled.")
 storage = IndexStorage(settings.index_dir)
+DEMO_VIDEO_ID = "aircAruvnKk"
+
+
+def seed_demo_index() -> None:
+    """Copy the tracked demo index into runtime storage when it is not present."""
+    if storage.exists(DEMO_VIDEO_ID):
+        return
+
+    source_dir = Path(__file__).resolve().parents[1] / "demo_data" / DEMO_VIDEO_ID
+    required_files = ("index.faiss", "chunks.json", "metadata.json")
+    missing_files = [name for name in required_files if not (source_dir / name).is_file()]
+    if missing_files:
+        raise FileNotFoundError(
+            f"Preloaded demo index is incomplete; missing {', '.join(missing_files)} in {source_dir}."
+        )
+
+    destination_dir = storage.video_dir(DEMO_VIDEO_ID)
+    destination_dir.mkdir(parents=True, exist_ok=True)
+    for name in required_files:
+        shutil.copy2(source_dir / name, destination_dir / name)
+    logging.getLogger(__name__).info("Preloaded demo video %s into %s.", DEMO_VIDEO_ID, destination_dir)
+
+
+seed_demo_index()
 rag = RAGPipeline(settings=settings, storage=storage)
 answerer = GeminiAnswerer(settings=settings)
 
