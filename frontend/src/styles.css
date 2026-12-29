@@ -115,7 +115,6 @@ button:disabled {
 
 .topbar-links a:hover,
 .story-repo-link:hover,
-.story-video-link:hover,
 .delivery-strip > a:hover {
   color: #115e59;
   text-decoration: underline;
@@ -374,20 +373,38 @@ button:disabled {
   gap: 10px;
 }
 
+.stored-video-card {
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-width: 148px;
+  overflow: hidden;
+}
+
+.stored-video-card.active {
+  border-color: #0f766e;
+}
+
 .stored-video {
   align-items: flex-start;
   background: #f8fafc;
-  border: 1px solid #d8e0ea;
+  border: 0;
+  border-radius: 0;
   color: #172033;
   flex-direction: column;
   gap: 3px;
   height: auto;
-  min-width: 148px;
+  min-width: 0;
   padding: 10px 12px;
+  white-space: normal;
+  width: 100%;
 }
 
 .stored-video:hover:not(:disabled) {
   background: #ecfdf5;
+  transform: none;
 }
 
 .stored-video.active {
@@ -408,6 +425,32 @@ button:disabled {
 
 .stored-video.active small {
   color: rgba(255, 255, 255, 0.82);
+}
+
+.stored-video-source {
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #e1e8ef;
+  color: #0f766e;
+  display: inline-flex;
+  font-size: 0.77rem;
+  font-weight: 760;
+  gap: 7px;
+  justify-content: flex-start;
+  min-height: 34px;
+  padding: 6px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stored-video-source:hover {
+  background: #f0fdfa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stored-video-source svg:last-child {
+  margin-left: auto;
 }
 
 .status-strip,
@@ -643,37 +686,6 @@ button:disabled {
   flex: 0 0 auto;
   flex-direction: column;
   gap: 8px;
-}
-
-.story-video-link {
-  align-items: center;
-  background: #e8f6f3;
-  border: 1px solid #b9ded7;
-  border-radius: 8px;
-  color: #0f766e;
-  display: inline-flex;
-  font-size: 0.86rem;
-  font-weight: 780;
-  gap: 9px;
-  min-height: 48px;
-  padding: 5px 12px;
-  text-decoration: none;
-}
-
-.story-video-link > span {
-  display: grid;
-  gap: 2px;
-}
-
-.story-video-link strong {
-  color: #115e59;
-  font-size: 0.82rem;
-}
-
-.story-video-link small {
-  color: #4f706b;
-  font-size: 0.69rem;
-  font-weight: 680;
 }
 
 .story-tech {
@@ -928,8 +940,7 @@ button:disabled {
     width: 100%;
   }
 
-  .story-repo-link,
-  .story-video-link {
+  .story-repo-link {
     justify-content: center;
   }
 
@@ -984,7 +995,7 @@ button:disabled {
     margin-left: 0;
   }
 
-  .stored-video {
+  .stored-video-card {
     flex: 1 1 100%;
   }
 

@@ -354,23 +354,38 @@ function App() {
             <div className="stored-empty">Checking saved indexes</div>
           ) : storedVideos.length > 0 ? (
             <div className="stored-list">
-              {storedVideos.map((storedVideo) => (
-                <button
-                  className={
-                    video?.video_id === storedVideo.video_id
-                      ? "stored-video active"
-                      : "stored-video"
-                  }
-                  key={storedVideo.video_id}
-                  onClick={() => selectStoredVideo(storedVideo)}
-                  type="button"
-                >
-                  <span>{storedVideo.title || storedVideo.video_id}</span>
-                  <small>
-                    {storedVideo.chunks} chunks · {storedVideo.has_timestamps === false ? "text" : "timed"}
-                  </small>
-                </button>
-              ))}
+              {storedVideos.map((storedVideo) => {
+                const isActive = video?.video_id === storedVideo.video_id;
+                return (
+                  <div className={isActive ? "stored-video-card active" : "stored-video-card"} key={storedVideo.video_id}>
+                    <button
+                      aria-label={`Select ${storedVideo.title || storedVideo.video_id}`}
+                      className={isActive ? "stored-video active" : "stored-video"}
+                      onClick={() => selectStoredVideo(storedVideo)}
+                      type="button"
+                    >
+                      <span>{storedVideo.title || storedVideo.video_id}</span>
+                      <small>
+                        {storedVideo.chunks} chunks · {storedVideo.has_timestamps === false ? "text" : "timed"}
+                      </small>
+                    </button>
+                    {storedVideo.source_type === "youtube" && (
+                      <a
+                        className="stored-video-source"
+                        href={`https://www.youtube.com/watch?v=${encodeURIComponent(storedVideo.video_id)}`}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <PlayCircle size={15} aria-hidden="true" />
+                        <span>
+                          Source video{storedVideo.video_id === "aircAruvnKk" ? " · 3Blue1Brown" : ""}
+                        </span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <div className="stored-empty">No indexed videos yet</div>
@@ -462,19 +477,6 @@ function ProjectShowcase() {
           >
             <Github size={18} aria-hidden="true" />
             Explore source code
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a
-            className="story-video-link"
-            href="https://youtu.be/aircAruvnKk"
-            rel="noreferrer"
-            target="_blank"
-          >
-            <PlayCircle size={19} aria-hidden="true" />
-            <span>
-              <strong>Watch source video</strong>
-              <small>3Blue1Brown · YouTube</small>
-            </span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
