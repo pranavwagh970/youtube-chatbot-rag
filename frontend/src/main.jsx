@@ -2,15 +2,21 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import {
   AlertCircle,
+  ArrowUpRight,
+  BookOpenCheck,
   CheckCircle2,
   Clock3,
   Database,
   FileUp,
+  Github,
+  Lightbulb,
   Link2,
   Loader2,
   MessageSquareText,
   PlayCircle,
   Send,
+  ShieldCheck,
+  Workflow,
 } from "lucide-react";
 
 import "./styles.css";
@@ -200,15 +206,28 @@ function App() {
 
   return (
     <main className="app-shell">
-      <section className="workspace">
+      <section className="workspace" id="demo">
         <header className="topbar">
           <div className="brand-mark">
             <PlayCircle size={28} aria-hidden="true" />
           </div>
           <div>
             <h1>Video RAG</h1>
-            <p>{video ? `Ready: ${video.title || video.video_id}` : "Load a video to begin"}</p>
+            <p>{video ? `Ready: ${video.title || video.video_id}` : "Transcript-grounded video Q&A with source timestamps"}</p>
           </div>
+          <nav className="topbar-links" aria-label="Project links">
+            <a href="#project-story">Project story</a>
+            <a
+              className="github-link"
+              href="https://github.com/pranavwagh970/youtube-chatbot-rag"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Github size={17} aria-hidden="true" />
+              <span>View GitHub</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </nav>
         </header>
 
         <section className="load-panel" aria-labelledby="load-heading">
@@ -403,8 +422,142 @@ function App() {
             </button>
           </form>
         </section>
+
+        <ProjectShowcase />
       </section>
     </main>
+  );
+}
+
+function ProjectShowcase() {
+  const metrics = [
+    { value: "1.00", label: "Answer relevancy", detail: "mean · 5 questions" },
+    { value: "1.00", label: "Faithfulness", detail: "mean · 5 questions" },
+    { value: "0.538", label: "Contextual relevancy", detail: "up from 0.260 baseline" },
+    { value: "1 / 1", label: "Abstention check", detail: "unanswerable case passed" },
+  ];
+
+  return (
+    <section className="project-story" id="project-story" aria-labelledby="story-heading">
+      <div className="story-hero">
+        <div>
+          <p className="story-eyebrow">PROJECT CASE STUDY · RETRIEVAL-AUGMENTED GENERATION</p>
+          <h2 id="story-heading">Answers grounded in video transcripts, with retrieval quality measured.</h2>
+          <p className="story-intro">
+            A full-stack YouTube RAG chatbot built to handle unreliable captions and make answer quality inspectable.
+            Load a video or bring a transcript, ask a question, then open the timestamped evidence behind the answer.
+          </p>
+        </div>
+        <a
+          className="story-repo-link"
+          href="https://github.com/pranavwagh970/youtube-chatbot-rag"
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Github size={18} aria-hidden="true" />
+          Explore source code
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div className="story-tech" aria-label="Project technologies">
+        {[
+          "React",
+          "FastAPI",
+          "LangChain",
+          "FAISS",
+          "Gemini",
+          "DeepEval",
+          "LangSmith",
+        ].map((technology) => <span key={technology}>{technology}</span>)}
+      </div>
+
+      <div className="story-section-heading">
+        <div>
+          <p className="story-eyebrow">MEASURED SMOKE RUN</p>
+          <h3>Evaluation results</h3>
+        </div>
+        <span className="sample-label">5-case sample · synthetic transcript</span>
+      </div>
+      <div className="metric-grid">
+        {metrics.map((metric) => (
+          <article className="metric-card" key={metric.label}>
+            <strong>{metric.value}</strong>
+            <span>{metric.label}</span>
+            <small>{metric.detail}</small>
+          </article>
+        ))}
+      </div>
+      <p className="metric-caveat">
+        Scores are Gemini/DeepEval judge outputs from the five-question smoke split, not a production benchmark.
+        The 25-question dataset is included in the repo; the full split was not part of this reported run.
+      </p>
+
+      <div className="story-section-heading achievements-heading">
+        <div>
+          <p className="story-eyebrow">WHAT I BUILT</p>
+          <h3>From transcript ingestion to regression checks</h3>
+        </div>
+      </div>
+      <div className="achievement-grid">
+        <article className="achievement-card">
+          <div className="achievement-icon"><BookOpenCheck size={20} aria-hidden="true" /></div>
+          <h4>Reliable transcript inputs</h4>
+          <p>Load available YouTube captions or paste and upload SRT, VTT, and plain-text transcripts when caption retrieval fails.</p>
+        </article>
+        <article className="achievement-card">
+          <div className="achievement-icon"><Database size={20} aria-hidden="true" /></div>
+          <h4>Inspectable RAG answers</h4>
+          <p>Index transcript chunks with FAISS, retrieve relevant context, and show source excerpts with timestamps alongside answers.</p>
+        </article>
+        <article className="achievement-card">
+          <div className="achievement-icon"><ShieldCheck size={20} aria-hidden="true" /></div>
+          <h4>Evaluation and regression workflow</h4>
+          <p>Score answer relevancy, faithfulness, contextual relevancy, and a narrow deterministic abstention check; compare runs against a saved baseline.</p>
+        </article>
+        <article className="achievement-card">
+          <div className="achievement-icon"><Workflow size={20} aria-hidden="true" /></div>
+          <h4>Resilient developer workflow</h4>
+          <p>Run cases sequentially, retry temporary Gemini failures, resume from checkpoints, and use optional LangSmith tracing for app runs.</p>
+        </article>
+      </div>
+
+      <div className="learning-panel">
+        <div className="learning-heading">
+          <div className="achievement-icon"><Lightbulb size={20} aria-hidden="true" /></div>
+          <div>
+            <p className="story-eyebrow">WHAT THE PROJECT TAUGHT ME</p>
+            <h3>Good answers depend on the evidence retrieved.</h3>
+          </div>
+        </div>
+        <div className="learning-grid">
+          <div>
+            <strong>Retrieval quality is a separate problem.</strong>
+            <p>Faithfulness and answer relevancy scored 1.00, while contextual relevancy averaged 0.538. A fluent, supported answer can still come with extra irrelevant chunks.</p>
+          </div>
+          <div>
+            <strong>Build around real input failures.</strong>
+            <p>YouTube caption availability varies, so paste and file-upload fallbacks make the demo usable with transcripts the user already has.</p>
+          </div>
+          <div>
+            <strong>Evaluation has operational limits.</strong>
+            <p>LLM judges use API quota and can vary between runs. A small smoke set helps iterate, but broader and repeated evaluation is needed before making strong quality claims.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="delivery-strip">
+        <div>
+          <span className="delivery-number">21</span>
+          <span><strong>backend tests passed</strong><small>deterministic test suite</small></span>
+        </div>
+        <div>
+          <span className="delivery-number">2 / 2</span>
+          <span><strong>GitHub Actions checks passed</strong><small>backend checks + frontend build</small></span>
+        </div>
+        <a href="#demo">Back to the live demo <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </section>
   );
 }
 

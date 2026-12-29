@@ -96,6 +96,35 @@ button:disabled {
   margin: 8px 0 0;
 }
 
+.topbar-links {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.topbar-links a {
+  align-items: center;
+  color: #0f766e;
+  display: inline-flex;
+  font-size: 0.88rem;
+  font-weight: 760;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.topbar-links a:hover,
+.story-repo-link:hover,
+.delivery-strip > a:hover {
+  color: #115e59;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.github-link svg {
+  flex: 0 0 auto;
+}
+
 .load-panel,
 .stored-panel,
 .chat-surface {
@@ -549,6 +578,279 @@ button:disabled {
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
+.project-story {
+  background: #fff;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+  box-shadow: 0 18px 55px rgba(23, 32, 51, 0.08);
+  display: grid;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 38px);
+  scroll-margin-top: 20px;
+}
+
+.story-hero {
+  align-items: flex-end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.story-eyebrow {
+  color: #0f766e;
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin: 0 0 9px;
+}
+
+.story-hero h2 {
+  color: #172033;
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 0;
+  max-width: 720px;
+}
+
+.story-intro {
+  color: #5d687b;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 14px 0 0;
+  max-width: 710px;
+}
+
+.story-repo-link {
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #172033;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  font-weight: 780;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.story-tech {
+  border-bottom: 1px solid #e8edf3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 22px;
+}
+
+.story-tech span {
+  background: #f1f5f9;
+  border: 1px solid #e0e7ef;
+  border-radius: 999px;
+  color: #425067;
+  font-size: 0.77rem;
+  font-weight: 730;
+  padding: 6px 10px;
+}
+
+.story-section-heading {
+  align-items: flex-end;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.story-section-heading h3,
+.learning-heading h3 {
+  color: #172033;
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.sample-label {
+  color: #667085;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding-bottom: 2px;
+  text-align: right;
+}
+
+.metric-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.metric-card strong {
+  color: #0f766e;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.metric-card > span {
+  color: #263247;
+  font-size: 0.83rem;
+  font-weight: 780;
+  line-height: 1.3;
+}
+
+.metric-card small {
+  color: #6b7587;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.metric-caveat {
+  color: #697487;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  margin: -14px 0 0;
+}
+
+.achievements-heading {
+  margin-top: 3px;
+}
+
+.achievement-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.achievement-card {
+  background: #fff;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.achievement-icon {
+  align-items: center;
+  background: #e8f6f3;
+  border-radius: 8px;
+  color: #0f766e;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.achievement-card h4 {
+  color: #202b3e;
+  font-size: 0.97rem;
+  margin: 12px 0 6px;
+}
+
+.achievement-card p,
+.learning-grid p {
+  color: #606c7f;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.learning-panel {
+  background: #f5faf9;
+  border: 1px solid #d8ebe7;
+  border-radius: 8px;
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+}
+
+.learning-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.learning-heading .story-eyebrow {
+  margin-bottom: 4px;
+}
+
+.learning-heading h3 {
+  font-size: 1.15rem;
+}
+
+.learning-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.learning-grid strong {
+  color: #263247;
+  display: block;
+  font-size: 0.84rem;
+  margin-bottom: 5px;
+}
+
+.learning-grid p {
+  font-size: 0.79rem;
+}
+
+.delivery-strip {
+  align-items: center;
+  border-top: 1px solid #e8edf3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.delivery-strip > div {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.delivery-number {
+  color: #0f766e;
+  font-size: 1.18rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.delivery-strip > div > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.delivery-strip strong {
+  color: #273348;
+  font-size: 0.77rem;
+}
+
+.delivery-strip small {
+  color: #737d8e;
+  font-size: 0.7rem;
+}
+
+.delivery-strip > a {
+  align-items: center;
+  color: #0f766e;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 780;
+  gap: 5px;
+  margin-left: auto;
+  text-decoration: none;
+}
+
 .spin {
   animation: spin 900ms linear infinite;
 }
@@ -566,6 +868,33 @@ button:disabled {
 
   .topbar h1 {
     font-size: 2.25rem;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .topbar-links {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .story-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .delivery-strip > a {
+    margin-left: 0;
   }
 
   .load-heading {
@@ -613,5 +942,31 @@ button:disabled {
 
   .chat-surface {
     grid-template-rows: minmax(320px, 56vh) auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar-links {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-left: 68px;
+  }
+
+  .metric-grid,
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sample-label {
+    text-align: left;
   }
 }
