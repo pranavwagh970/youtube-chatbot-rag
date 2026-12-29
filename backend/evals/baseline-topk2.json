@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-25T13:08:30.862121+00:00",
+  "split": "smoke",
+  "dataset_version": "1.0",
+  "model": "gemini-3.5-flash-lite",
+  "retriever": {
+    "mode": "vector",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "chunk_size": 850,
+    "chunk_overlap": 120,
+    "top_k": 2
+  },
+  "metrics": [
+    "answer_relevancy",
+    "faithfulness",
+    "contextual_relevancy",
+    "abstention_accuracy"
+  ],
+  "aggregate_scores": {
+    "answer_relevancy": {
+      "mean": 1.0,
+      "count": 5
+    },
+    "contextual_relevancy": {
+      "mean": 0.2601,
+      "count": 5
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "count": 5
+    },
+    "abstention_accuracy": {
+      "mean": 1.0,
+      "count": 1
+    }
+  },
+  "case_ids": [
+    "smoke-01-water-source",
+    "smoke-02-moisture-threshold",
+    "smoke-03-rain-forecast",
+    "smoke-04-power",
+    "smoke-05-unknown-city"
+  ],
+  "cases": [
+    {
+      "id": "smoke-01-water-source",
+      "question": "Where does the garden's irrigation water come from?",
+      "should_abstain": false,
+      "answer": "I cannot tell from this video.",
+      "retrieved_chunk_ids": [
+        4,
+        1
+      ],
+      "metrics": {
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the output directly and accurately addresses the input without including any irrelevant statements."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found."
+        },
+        "contextual_relevancy": {
+          "score": 0.1429,
+          "reason": "The score is 0.14 because while the context mentions how a '12 volt pump starts at 6:15' and handles rain forecasts, it mostly contains irrelevant details about moisture readings, harvest amounts, and crop placement, failing to directly answer where the irrigation water originates."
+        }
+      },
+      "abstention_check": {
+        "detected_abstention": true,
+        "passed": false,
+        "type": "deterministic phrase check; scope/abstention only"
+      }
+    },
+    {
+      "id": "smoke-02-moisture-threshold",
+      "question": "At what soil moisture readings does watering start and stop?",
+      "should_abstain": false,
+      "answer": "Watering starts when the average soil moisture drops below 30 percent, and it stops once the average reaches 45 percent (Source 1, 00:27 - 00:55).",
+      "retrieved_chunk_ids": [
+        4,
+        0
+      ],
+      "metrics": {
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the input without including any irrelevant statements. Excellent job!"
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found. Great job!"
+        },
+        "contextual_relevancy": {
+          "score": 0.0909,
+          "reason": "The score is 0.09 because while the context mentions that 'the gardener writes down the moisture readings' and 'the notes also help the gardener notice whether the soil threshold needs adjusting,' it mostly contains irrelevant maintenance details like how 'the pump is drained and the battery is stored indoors,' despite briefly stating that 'When the average soil moisture drops below 30 percent, the controller opens the drip valve, and watering stops once the average reaches 45 percent.'"
+        }
+      },
+      "abstention_check": {
+        "detected_abstention": false,
+        "passed": true,
+        "type": "deterministic phrase check; scope/abstention only"
+      }
+    },
+    {
+      "id": "smoke-03-rain-forecast",
+      "question": "How does the controller use the rain forecast?",
+      "should_abstain": false,
+      "answer": "I cannot tell from this video.",
+      "retrieved_chunk_ids": [
+        4,
+        0
+      ],
+      "metrics": {
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the response directly and accurately addresses the input without including any irrelevant statements."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found. Great job!"
+        },
+        "contextual_relevancy": {
+          "score": 0.0,
+          "reason": "The score is 0.00 because none of the statements in the retrieval context, such as 'Every Friday, the gardener writes down the moisture readings' and 'Two capacitive moisture probes check their average reading', address how the controller uses the rain forecast."
+        }
+      },
+      "abstention_check": {
+        "detected_abstention": true,
+        "passed": false,
+        "type": "deterministic phrase check; scope/abstention only"
+      }
+    },
+    {
+      "id": "smoke-04-power",
+      "question": "What powers the irrigation pump?",
+      "should_abstain": false,
+      "answer": "The irrigation pump is powered by a 12-volt battery, which is charged during daylight by a compact 80-watt solar panel [01:49 - 01:54].",
+      "retrieved_chunk_ids": [
+        2,
+        0
+      ],
+      "metrics": {
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the response is completely on-topic and directly addresses the input without any irrelevant information. Great job!"
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions detected. Great job!"
+        },
+        "contextual_relevancy": {
+          "score": 0.2667,
+          "reason": "The score is 0.27 because while the context mentions 'A separate float switch cuts power', it mostly discusses irrelevant details like 'Each bed is filled with two parts topsoil' and 'Rain from the roof drains into a 300 litre cistern', failing to prominently feature the direct answer about the power source."
+        }
+      },
+      "abstention_check": {
+        "detected_abstention": false,
+        "passed": true,
+        "type": "deterministic phrase check; scope/abstention only"
+      }
+    },
+    {
+      "id": "smoke-05-unknown-city",
+      "question": "Which city is this rooftop garden in?",
+      "should_abstain": true,
+      "answer": "I cannot tell from this video.",
+      "retrieved_chunk_ids": [
+        1,
+        3
+      ],
+      "metrics": {
+        "answer_relevancy": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output directly and accurately addresses the input without including any irrelevant statements."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found. Great job!"
+        },
+        "contextual_relevancy": {
+          "score": 0.8,
+          "reason": "The score is 0.80 because while the context mentions details like 'the rooftop garden' and provides good cultivation practices, it fails to answer the specific question about which city the garden is located in."
+        }
+      },
+      "abstention_check": {
+        "detected_abstention": true,
+        "passed": true,
+        "type": "deterministic phrase check; scope/abstention only"
+      }
+    }
+  ]
+}

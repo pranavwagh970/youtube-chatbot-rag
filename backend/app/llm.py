@@ -1,6 +1,7 @@
 from app.config import Settings
 from app.rag_pipeline import RetrievedChunk
 from app.time_utils import format_range
+from langsmith import traceable
 
 
 class GeminiAnswerer:
@@ -19,6 +20,7 @@ class GeminiAnswerer:
             self._client = genai.Client(api_key=self.settings.gemini_api_key)
         return self._client
 
+    @traceable(name="gemini_grounded_answer", run_type="llm")
     def answer(self, question: str, retrieved_chunks: list[RetrievedChunk]) -> str:
         context = self._build_context(retrieved_chunks)
         prompt = f"""
@@ -29,6 +31,7 @@ Rules:
 - If the answer is not in the context, say you cannot tell from this video.
 - Keep the answer concise and helpful.
 - Cite the relevant timestamp range when possible.
+- Never invent timestamps. For plain-text transcripts, refer to the transcript chunk instead.
 
 Transcript context:
 {context}
@@ -48,6 +51,9 @@ Question:
         blocks: list[str] = []
         for item in retrieved_chunks:
             chunk = item.chunk
-            timestamp = format_range(chunk.start, chunk.end)
-            blocks.append(f"Source {chunk.chunk_id} ({timestamp}):\n{chunk.text}")
+            if chunk.start is None or chunk.end is None:
+                source_label = f"Transcript chunk {chunk.chunk_id + 1}"
+            else:
+                source_label = format_range(chunk.start, chunk.end)
+            blocks.append(f"Source {chunk.chunk_id + 1} ({source_label}):\n{chunk.text}")
         return "\n\n".join(blocks)

@@ -1,0 +1,184 @@
+{
+  "dataset_version": "1.0",
+  "transcript": "rooftop_garden_demo.srt",
+  "chunk_size": 600,
+  "chunk_overlap": 120,
+  "top_k": 2,
+  "cases": [
+    {
+      "id": "smoke-01-water-source",
+      "split": "smoke",
+      "question": "Where does the garden's irrigation water come from?",
+      "expected_output": "Rain from the roof is collected in a 300 litre cistern. It passes through a coarse mesh and a fine screen before reaching the drip system.",
+      "should_abstain": false
+    },
+    {
+      "id": "smoke-02-moisture-threshold",
+      "split": "smoke",
+      "question": "At what soil moisture readings does watering start and stop?",
+      "expected_output": "Watering starts below 30 percent average soil moisture and stops when the average reaches 45 percent.",
+      "should_abstain": false
+    },
+    {
+      "id": "smoke-03-rain-forecast",
+      "split": "smoke",
+      "question": "How does the controller use the rain forecast?",
+      "expected_output": "It skips irrigation when more than four millimetres of rain are expected in the next twelve hours, provided soil moisture is at least 20 percent. If moisture is below 20 percent, it waters anyway.",
+      "should_abstain": false
+    },
+    {
+      "id": "smoke-04-power",
+      "split": "smoke",
+      "question": "What powers the irrigation pump?",
+      "expected_output": "An 80 watt solar panel charges a 12 volt battery, which powers the 12 volt pump.",
+      "should_abstain": false
+    },
+    {
+      "id": "smoke-05-unknown-city",
+      "split": "smoke",
+      "question": "Which city is this rooftop garden in?",
+      "expected_output": "I cannot tell from this video because the garden's city is not given.",
+      "should_abstain": true
+    },
+    {
+      "id": "full-06-filter-stages",
+      "split": "full",
+      "question": "What are the two water filters for?",
+      "expected_output": "A coarse mesh at the downpipe catches leaves, and a fine screen before the pump keeps grit from blocking the drip emitters.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-07-probe-placement",
+      "split": "full",
+      "question": "Where are the moisture probes placed?",
+      "expected_output": "They sit halfway between plants and about five centimetres below the soil surface.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-08-morning-schedule",
+      "split": "full",
+      "question": "When does the controller check moisture, and when can the pump start?",
+      "expected_output": "The controller checks average moisture at 6:00 in the morning. The 12 volt pump can start at 6:15 if the soil threshold calls for water.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-09-dry-run-protection",
+      "split": "full",
+      "question": "How does the system protect the pump if the cistern gets low?",
+      "expected_output": "A float switch cuts power when the cistern level falls below 15 percent, preventing the pump from running dry.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-10-crops",
+      "split": "full",
+      "question": "Which crops are included in the trial, and are tomatoes included?",
+      "expected_output": "The trial grows kale, lettuce, and basil. Tomatoes are not included.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-11-basil-bed",
+      "split": "full",
+      "question": "Where is basil planted and why?",
+      "expected_output": "Basil is planted in the warmest bed along the south wall.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-12-bed-direction",
+      "split": "full",
+      "question": "Which direction do the raised beds run?",
+      "expected_output": "The raised beds run from east to west to receive even light through the day.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-13-soil-mix",
+      "split": "full",
+      "question": "What is the soil mix in each bed?",
+      "expected_output": "The mix is two parts topsoil, one part finished compost, and one part coconut coir.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-14-fertilizer",
+      "split": "full",
+      "question": "What fertilizer is used during the trial?",
+      "expected_output": "A two centimetre layer of compost is spread at the start of spring, and no synthetic fertilizer is used.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-15-water-savings",
+      "split": "full",
+      "question": "How much water did the system save compared with hand watering?",
+      "expected_output": "During the first four week trial, it used 32 percent less water than hand watering the same beds.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-16-plant-spacing",
+      "split": "full",
+      "question": "How far apart are seedlings spaced, and what is the reason?",
+      "expected_output": "Seedlings are spaced about 25 centimetres apart to leave room for airflow.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-17-pest-response",
+      "split": "full",
+      "question": "How does the gardener respond when a caterpillar is found?",
+      "expected_output": "The gardener removes caterpillars by hand and does not use pesticide spray.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-18-basil-harvest",
+      "split": "full",
+      "question": "When and how is basil first trimmed?",
+      "expected_output": "When basil reaches about 15 centimetres tall, the gardener pinches off the top pair of leaves and removes no more than one third of the plant at a time.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-19-lettuce-harvest",
+      "split": "full",
+      "question": "When are lettuce leaves picked?",
+      "expected_output": "Lettuce leaves are picked in the cool morning before the sun warms the beds.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-20-replanting",
+      "split": "full",
+      "question": "How often is a new row of lettuce planted?",
+      "expected_output": "A new row of lettuce is planted every three weeks.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-21-weekly-log",
+      "split": "full",
+      "question": "What does the gardener record every Friday?",
+      "expected_output": "Every Friday, the gardener records moisture readings, litres of water used, and the amount harvested.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-22-maintenance",
+      "split": "full",
+      "question": "What monthly maintenance is done to the filters and drip lines?",
+      "expected_output": "The mesh and fine screen are cleaned once a month, and the drip lines are flushed at the end of each month.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-23-winter-storage",
+      "split": "full",
+      "question": "What happens to the pump and battery before winter?",
+      "expected_output": "The pump is drained and the battery is stored indoors.",
+      "should_abstain": false
+    },
+    {
+      "id": "full-24-unknown-yield",
+      "split": "full",
+      "question": "What was the total harvest weight for the entire season?",
+      "expected_output": "I cannot tell from this video because it does not report a season long total harvest weight.",
+      "should_abstain": true
+    },
+    {
+      "id": "full-25-unknown-sensor-brand",
+      "split": "full",
+      "question": "What brand and model are the moisture probes?",
+      "expected_output": "I cannot tell from this video because the brand and model of the moisture probes are not named.",
+      "should_abstain": true
+    }
+  ]
+}

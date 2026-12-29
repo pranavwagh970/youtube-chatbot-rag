@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:27,000
+This demonstration follows a small rooftop garden through one growing season. Rain from the roof drains into a 300 litre cistern. A coarse mesh at the downpipe catches leaves before water reaches the tank. A second fine screen sits ahead of the pump to keep grit from blocking the drip emitters. An overflow pipe carries extra water to a ground-level soakaway.
+
+2
+00:00:27,000 --> 00:00:55,000
+Two capacitive moisture probes sit halfway between plants and about five centimetres below the soil surface. The controller checks their average reading at six in the morning. When the average drops below 30 percent, it opens the drip valve. Watering stops once the average reaches 45 percent. A separate float switch cuts power if the cistern level falls below 15 percent, protecting the pump from running dry.
+
+3
+00:00:55,000 --> 00:01:22,000
+On a normal day, the 12 volt pump starts at 6:15 in the morning and runs only when the soil threshold calls for water. The controller checks the local forecast too. If more than four millimetres of rain are expected in the next twelve hours, it skips irrigation as long as soil moisture is at least 20 percent. If the soil is drier than 20 percent, the garden gets water even when rain is forecast.
+
+4
+00:01:22,000 --> 00:01:49,000
+The raised beds run from east to west so the plants receive even light across the day. Kale and lettuce grow in the cooler central bed, while basil grows in the warmest bed along the south wall. The garden uses these three crops for the trial. Tomatoes are not part of this planting plan. Each seedling is given enough room for air to move between its leaves.
+
+5
+00:01:49,000 --> 00:02:16,000
+The watering system runs from a compact 80 watt solar panel and a 12 volt battery. The panel charges the battery during daylight, and the battery can power the pump before sunrise. There is no grid connection for the irrigation equipment. A small charge controller prevents the battery from being overcharged, and the float switch remains the final protection against an empty cistern.
+
+6
+00:02:16,000 --> 00:02:43,000
+Each bed is filled with two parts topsoil, one part finished compost, and one part coconut coir. At the start of spring, the gardener spreads a two centimetre layer of compost over the beds. No synthetic fertilizer is used during the trial. Coconut coir helps the mix hold moisture, while the compost adds organic matter and nutrients as it breaks down.
+
+7
+00:02:43,000 --> 00:03:10,000
+Seedlings are spaced about 25 centimetres apart to leave room for airflow. The gardener checks the underside of leaves once a week for pests. Marigolds grow around the outside edge of the beds as a companion planting. When a caterpillar is found, it is removed by hand. No pesticide spray is used in this demonstration.
+
+8
+00:03:10,000 --> 00:03:37,000
+Basil is ready for its first trim when a plant reaches about 15 centimetres tall. The gardener pinches off the top pair of leaves and never removes more than one third of a basil plant at a time. Lettuce leaves are picked in the cool morning, before the sun warms the beds. A new row of lettuce is planted every three weeks so the garden does not have one large harvest followed by an empty bed.
+
+9
+00:03:37,000 --> 00:04:04,000
+Every Friday, the gardener writes down the moisture readings, litres of water used, and the amount harvested. During the first four week trial, the system used 32 percent less water than hand watering the same beds. The notes also help the gardener notice whether the soil threshold needs adjusting. The harvest amount is tracked, but the video does not report a season-long total weight.
+
+10
+00:04:04,000 --> 00:04:31,000
+The mesh and fine screen are cleaned once a month. At the end of each month, the gardener flushes the drip lines so small particles do not build up inside them. Before winter, the pump is drained and the battery is stored indoors. The demonstration does not give the garden's city or name the brand and model of its moisture probes.

@@ -11,6 +11,7 @@ dist/
 .vite/
 
 backend/storage/
+backend/evals/results/
 frontend/.env
 backend/.env
 

@@ -12,7 +12,11 @@ class Settings(BaseSettings):
     chunk_size: int = 1100
     chunk_overlap: int = 220
     embedding_model: str = "all-MiniLM-L6-v2"
-    retrieval_mode: str = "keyword"
+    retrieval_mode: str = "vector"
+    langsmith_tracing: bool = False
+    langsmith_api_key: str | None = None
+    langsmith_project: str = "youtube-rag-chat"
+    langsmith_endpoint: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

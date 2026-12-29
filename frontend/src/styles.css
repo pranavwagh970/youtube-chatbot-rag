@@ -20,7 +20,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -108,6 +109,167 @@ button:disabled {
   display: grid;
   gap: 10px;
   padding: 18px;
+}
+
+.load-heading {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.load-heading h2 {
+  color: #172033;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.load-heading p {
+  color: #657084;
+  font-size: 0.9rem;
+  margin: 5px 0 0;
+}
+
+.local-badge {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  color: #047857;
+  flex: 0 0 auto;
+  font-size: 0.76rem;
+  font-weight: 760;
+  padding: 6px 10px;
+}
+
+.load-tabs {
+  background: #f1f5f9;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 4px;
+  justify-self: start;
+  padding: 4px;
+}
+
+.load-tab {
+  background: transparent;
+  color: #526075;
+  height: 38px;
+  padding: 0 12px;
+}
+
+.load-tab:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #172033;
+  transform: none;
+}
+
+.load-tab.active,
+.load-tab.active:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(23, 32, 51, 0.12);
+  color: #0f766e;
+}
+
+.load-form {
+  display: grid;
+  gap: 10px;
+}
+
+.input-hint {
+  color: #657084;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.transcript-form {
+  gap: 9px;
+}
+
+.upload-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.upload-control {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px dashed #9aa9ba;
+  border-radius: 8px;
+  color: #334155 !important;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.upload-control:hover {
+  background: #f0fdfa;
+  border-color: #0f766e;
+}
+
+.upload-control:focus-within {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.upload-control svg {
+  color: #0f766e;
+  flex: 0 0 auto;
+}
+
+.upload-control span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.text-field,
+.transcript-area {
+  background: #f8fafc;
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  color: #172033;
+  outline: 0;
+  width: 100%;
+}
+
+.text-field {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.transcript-area {
+  line-height: 1.5;
+  min-height: 150px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.text-field:focus,
+.transcript-area:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.index-transcript-button {
+  justify-self: start;
+  margin-top: 4px;
 }
 
 .load-panel label {
@@ -237,6 +399,11 @@ button:disabled {
   margin-left: auto;
 }
 
+.status-source {
+  color: #32766b;
+  font-size: 0.86rem;
+}
+
 .error-strip {
   background: #fff1f2;
   color: #9f1239;
@@ -332,6 +499,22 @@ button:disabled {
   padding: 12px;
 }
 
+.source-link {
+  border-top: 1px solid #e2e7ef;
+  color: #0f766e;
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 740;
+  margin: 0 12px 12px;
+  padding-top: 10px;
+  text-decoration: none;
+}
+
+.source-link:hover {
+  color: #115e59;
+  text-decoration: underline;
+}
+
 .assistant-thinking {
   align-items: center;
   align-self: flex-start;
@@ -385,14 +568,43 @@ button:disabled {
     font-size: 2.25rem;
   }
 
+  .load-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .input-row,
   .ask-row {
     grid-template-columns: 1fr;
   }
 
+  .load-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .load-tab {
+    padding: 0 8px;
+  }
+
   .input-row button,
   .ask-row button {
     width: 100%;
+  }
+
+  .index-transcript-button {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .status-strip {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .status-strip strong {
+    margin-left: 0;
   }
 
   .stored-video {

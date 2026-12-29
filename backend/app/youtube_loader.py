@@ -11,11 +11,13 @@ VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 @dataclass(frozen=True)
 class TranscriptSegment:
     text: str
-    start: float
-    duration: float
+    start: float | None
+    duration: float | None
 
     @property
-    def end(self) -> float:
+    def end(self) -> float | None:
+        if self.start is None or self.duration is None:
+            return None
         return self.start + self.duration
 
 

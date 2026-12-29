@@ -9,5 +9,7 @@ def format_timestamp(seconds: float) -> str:
     return f"{minutes:02d}:{secs:02d}"
 
 
-def format_range(start: float, end: float) -> str:
+def format_range(start: float | None, end: float | None) -> str:
+    if start is None or end is None:
+        return "Transcript text"
     return f"{format_timestamp(start)} - {format_timestamp(end)}"

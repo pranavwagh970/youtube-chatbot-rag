@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock3,
   Database,
+  FileUp,
   Link2,
   Loader2,
   MessageSquareText,
@@ -17,7 +18,12 @@ import "./styles.css";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 function App() {
+  const [inputMode, setInputMode] = React.useState("url");
   const [youtubeUrl, setYoutubeUrl] = React.useState("");
+  const [transcriptTitle, setTranscriptTitle] = React.useState("");
+  const [transcriptText, setTranscriptText] = React.useState("");
+  const [transcriptFormat, setTranscriptFormat] = React.useState("auto");
+  const [transcriptFileName, setTranscriptFileName] = React.useState("");
   const [question, setQuestion] = React.useState("");
   const [video, setVideo] = React.useState(null);
   const [storedVideos, setStoredVideos] = React.useState([]);
@@ -63,6 +69,8 @@ function App() {
       chunks: storedVideo.chunks,
       cached: true,
       message: "Stored video selected.",
+      source_type: storedVideo.source_type || "youtube",
+      has_timestamps: storedVideo.has_timestamps !== false,
     });
     setMessages([]);
     setError("");
@@ -75,6 +83,7 @@ function App() {
 
     setError("");
     setIsLoadingVideo(true);
+    setVideo(null);
     setMessages([]);
 
     try {
@@ -86,6 +95,60 @@ function App() {
       await refreshStoredVideos();
     } catch (err) {
       setVideo(null);
+      setError(`${err.message} If captions are unavailable, switch to Paste or upload.`);
+    } finally {
+      setIsLoadingVideo(false);
+    }
+  }
+
+  async function handleTranscriptFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 2_000_000) {
+      setError("Transcript files must be 2 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
+    try {
+      const text = await file.text();
+      const extension = file.name.split(".").pop()?.toLowerCase();
+      setTranscriptText(text);
+      setTranscriptTitle(file.name.replace(/\.[^.]+$/, ""));
+      setTranscriptFileName(file.name);
+      setTranscriptFormat(["srt", "vtt"].includes(extension) ? extension : "text");
+      setError("");
+    } catch {
+      setError("Could not read that file. Try a .vtt, .srt, or .txt transcript.");
+    }
+  }
+
+  async function loadTranscript(event) {
+    event.preventDefault();
+    if (!transcriptText.trim() || isLoadingVideo) {
+      if (!transcriptText.trim()) setError("Paste transcript text or choose a transcript file first.");
+      return;
+    }
+
+    setError("");
+    setIsLoadingVideo(true);
+    setVideo(null);
+    setMessages([]);
+
+    try {
+      const result = await request("/api/videos/load-transcript", {
+        method: "POST",
+        body: JSON.stringify({
+          title: transcriptTitle.trim() || "Imported transcript",
+          transcript: transcriptText,
+          transcript_format: transcriptFormat,
+          input_method: transcriptFileName ? "upload" : "paste",
+        }),
+      });
+      setVideo(result);
+      await refreshStoredVideos();
+    } catch (err) {
       setError(err.message);
     } finally {
       setIsLoadingVideo(false);
@@ -129,6 +192,11 @@ function App() {
   }
 
   const canAsk = Boolean(video) && !isAsking;
+  const sourceLabel = video?.source_type === "youtube"
+    ? "YouTube captions"
+    : video?.source_type === "upload"
+      ? "Uploaded transcript"
+      : "Pasted transcript";
 
   return (
     <main className="app-shell">
@@ -143,24 +211,115 @@ function App() {
           </div>
         </header>
 
-        <form className="load-panel" onSubmit={loadVideo}>
-          <label htmlFor="youtube-url">YouTube URL</label>
-          <div className="input-row">
-            <div className="field">
-              <Link2 size={18} aria-hidden="true" />
-              <input
-                id="youtube-url"
-                value={youtubeUrl}
-                onChange={(event) => setYoutubeUrl(event.target.value)}
-                placeholder="https://www.youtube.com/watch?v=..."
-              />
+        <section className="load-panel" aria-labelledby="load-heading">
+          <div className="load-heading">
+            <div>
+              <h2 id="load-heading">Choose a transcript source</h2>
+              <p>Load captions from a video or provide transcript text directly.</p>
             </div>
-            <button type="submit" disabled={isLoadingVideo}>
-              {isLoadingVideo ? <Loader2 className="spin" size={18} /> : <PlayCircle size={18} />}
-              <span>{isLoadingVideo ? "Loading" : "Load"}</span>
+            <span className="local-badge">Saved in transcript library</span>
+          </div>
+
+          <div className="load-tabs" role="group" aria-label="Transcript input method">
+            <button
+              aria-pressed={inputMode === "url"}
+              className={inputMode === "url" ? "load-tab active" : "load-tab"}
+              onClick={() => setInputMode("url")}
+              type="button"
+            >
+              <Link2 size={17} aria-hidden="true" />
+              YouTube URL
+            </button>
+            <button
+              aria-pressed={inputMode === "transcript"}
+              className={inputMode === "transcript" ? "load-tab active" : "load-tab"}
+              onClick={() => setInputMode("transcript")}
+              type="button"
+            >
+              <FileUp size={17} aria-hidden="true" />
+              Paste or upload
             </button>
           </div>
-        </form>
+
+          {inputMode === "url" ? (
+            <form
+              aria-labelledby="load-heading"
+              className="load-form"
+              onSubmit={loadVideo}
+            >
+              <label htmlFor="youtube-url">YouTube URL</label>
+              <div className="input-row">
+                <div className="field">
+                  <Link2 size={18} aria-hidden="true" />
+                  <input
+                    id="youtube-url"
+                    value={youtubeUrl}
+                    onChange={(event) => setYoutubeUrl(event.target.value)}
+                    placeholder="https://www.youtube.com/watch?v=..."
+                  />
+                </div>
+                <button type="submit" disabled={isLoadingVideo}>
+                  {isLoadingVideo ? <Loader2 className="spin" size={18} /> : <PlayCircle size={18} />}
+                  <span>{isLoadingVideo ? "Loading" : "Load video"}</span>
+                </button>
+              </div>
+              <p className="input-hint">URL loading depends on captions being available to the backend.</p>
+            </form>
+          ) : (
+            <form
+              aria-labelledby="load-heading"
+              className="load-form transcript-form"
+              onSubmit={loadTranscript}
+            >
+              <div className="upload-row">
+                <label className="upload-control" htmlFor="transcript-file">
+                  <FileUp size={18} aria-hidden="true" />
+                  <span>{transcriptFileName || "Choose a .vtt, .srt, or .txt file"}</span>
+                  <input
+                    accept=".vtt,.srt,.txt,text/vtt,application/x-subrip,text/plain"
+                    className="visually-hidden"
+                    id="transcript-file"
+                    onChange={handleTranscriptFile}
+                    type="file"
+                  />
+                </label>
+                <span className="input-hint">or paste text below</span>
+              </div>
+
+              <label htmlFor="transcript-title">Video title</label>
+              <input
+                className="text-field"
+                id="transcript-title"
+                maxLength={200}
+                onChange={(event) => setTranscriptTitle(event.target.value)}
+                placeholder="For example: Intro to neural networks"
+                value={transcriptTitle}
+              />
+
+              <label htmlFor="transcript-body">Transcript text</label>
+              <textarea
+                className="transcript-area"
+                id="transcript-body"
+                onChange={(event) => {
+                  setTranscriptText(event.target.value);
+                  setTranscriptFileName("");
+                  setTranscriptFormat("auto");
+                }}
+                maxLength={2_000_000}
+                placeholder="Paste a transcript here, or choose a subtitle file above."
+                rows={7}
+                value={transcriptText}
+              />
+              <p className="input-hint">
+                VTT and SRT timestamps are preserved. Plain text sources are labeled by chunk.
+              </p>
+              <button className="index-transcript-button" type="submit" disabled={isLoadingVideo}>
+                {isLoadingVideo ? <Loader2 className="spin" size={18} /> : <Database size={18} />}
+                <span>{isLoadingVideo ? "Indexing transcript" : "Index transcript"}</span>
+              </button>
+            </form>
+          )}
+        </section>
 
         <section className="stored-panel" aria-label="Stored videos">
           <div className="panel-title">
@@ -184,7 +343,7 @@ function App() {
                 >
                   <span>{storedVideo.title || storedVideo.video_id}</span>
                   <small>
-                    {storedVideo.video_id} · {storedVideo.chunks} chunks
+                    {storedVideo.chunks} chunks · {storedVideo.has_timestamps === false ? "text" : "timed"}
                   </small>
                 </button>
               ))}
@@ -197,7 +356,8 @@ function App() {
         {video && (
           <div className="status-strip" role="status">
             <CheckCircle2 size={18} aria-hidden="true" />
-            <span>{video.cached ? "Loaded from cache" : "Indexed transcript"}</span>
+            <span>{video.cached ? "Loaded from saved index" : "Transcript indexed"}</span>
+            <span className="status-source">{sourceLabel}</span>
             <strong>{video.chunks} chunks</strong>
           </div>
         )}
@@ -233,6 +393,7 @@ function App() {
             <input
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
+              maxLength={2000}
               placeholder={video ? "Ask a question about this video" : "Load a video first"}
               disabled={!video}
             />
@@ -257,9 +418,14 @@ function MessageBubble({ message }) {
             <details key={source.chunk_id}>
               <summary>
                 <Clock3 size={15} aria-hidden="true" />
-                <span>{source.timestamp}</span>
+                <span>Source {source.chunk_id + 1} · {source.timestamp}</span>
               </summary>
               <p>{source.text}</p>
+              {source.url && (
+                <a className="source-link" href={source.url} rel="noreferrer" target="_blank">
+                  Open video at this timestamp
+                </a>
+              )}
             </details>
           ))}
         </div>

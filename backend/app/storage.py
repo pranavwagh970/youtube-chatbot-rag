@@ -6,8 +6,13 @@ from typing import Any
 from app.rag_types import RAGChunk
 
 
-def _fallback_metadata(video_id: str) -> dict[str, str]:
-    return {"video_id": video_id, "title": video_id}
+def _fallback_metadata(video_id: str) -> dict[str, str | bool]:
+    return {
+        "video_id": video_id,
+        "title": video_id,
+        "source_type": "youtube",
+        "has_timestamps": True,
+    }
 
 
 class IndexStorage:
@@ -25,7 +30,7 @@ class IndexStorage:
     def metadata_path(self, video_id: str) -> Path:
         return self.video_dir(video_id) / "metadata.json"
 
-    def read_metadata(self, video_id: str) -> dict[str, str]:
+    def read_metadata(self, video_id: str) -> dict[str, str | bool]:
         path = self.metadata_path(video_id)
         if not path.exists():
             return _fallback_metadata(video_id)
@@ -38,10 +43,12 @@ class IndexStorage:
         return {
             "video_id": str(metadata.get("video_id") or video_id),
             "title": str(metadata.get("title") or video_id),
+            "source_type": str(metadata.get("source_type") or "youtube"),
+            "has_timestamps": bool(metadata.get("has_timestamps", True)),
         }
 
-    def list_videos(self) -> list[dict[str, str | int]]:
-        videos: list[dict[str, str | int]] = []
+    def list_videos(self) -> list[dict[str, str | int | bool]]:
+        videos: list[dict[str, str | int | bool]] = []
         for directory in sorted(self.root.iterdir()):
             if not directory.is_dir() or not self.exists(directory.name):
                 continue
@@ -57,11 +64,21 @@ class IndexStorage:
                     "video_id": metadata["video_id"],
                     "title": metadata["title"],
                     "chunks": len(payload),
+                    "source_type": metadata["source_type"],
+                    "has_timestamps": metadata["has_timestamps"],
                 }
             )
         return videos
 
-    def save(self, video_id: str, index: Any, chunks: list[RAGChunk], title: str) -> None:
+    def save(
+        self,
+        video_id: str,
+        index: Any,
+        chunks: list[RAGChunk],
+        title: str,
+        source_type: str = "youtube",
+        has_timestamps: bool = True,
+    ) -> None:
         import faiss
 
         directory = self.video_dir(video_id)
@@ -73,12 +90,28 @@ class IndexStorage:
             json.dumps(chunk_payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        self.save_metadata(video_id=video_id, title=title)
+        self.save_metadata(
+            video_id=video_id,
+            title=title,
+            source_type=source_type,
+            has_timestamps=has_timestamps,
+        )
 
-    def save_metadata(self, video_id: str, title: str) -> None:
+    def save_metadata(
+        self,
+        video_id: str,
+        title: str,
+        source_type: str = "youtube",
+        has_timestamps: bool = True,
+    ) -> None:
         directory = self.video_dir(video_id)
         directory.mkdir(parents=True, exist_ok=True)
-        payload = {"video_id": video_id, "title": title or video_id}
+        payload = {
+            "video_id": video_id,
+            "title": title or video_id,
+            "source_type": source_type,
+            "has_timestamps": has_timestamps,
+        }
         self.metadata_path(video_id).write_text(
             json.dumps(payload, ensure_ascii=False, indent=2),
             encoding="utf-8",

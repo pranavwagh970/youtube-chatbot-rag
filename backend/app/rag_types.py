@@ -5,5 +5,5 @@ from dataclasses import dataclass
 class RAGChunk:
     chunk_id: int
     text: str
-    start: float
-    end: float
+    start: float | None
+    end: float | None

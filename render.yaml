@@ -17,3 +17,5 @@ services:
         value: https://your-frontend.vercel.app
       - key: INDEX_DIR
         value: storage/indexes
+      - key: RETRIEVAL_MODE
+        value: vector

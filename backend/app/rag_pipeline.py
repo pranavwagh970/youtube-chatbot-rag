@@ -5,6 +5,8 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
+from langsmith import traceable
+
 from app.config import Settings
 from app.rag_types import RAGChunk
 from app.storage import IndexStorage
@@ -91,6 +93,8 @@ class RAGPipeline:
         video_id: str,
         segments: list[TranscriptSegment],
         title: str,
+        source_type: str = "youtube",
+        has_timestamps: bool = True,
     ) -> VideoIndex:
         import faiss
 
@@ -103,10 +107,18 @@ class RAGPipeline:
         index.add(vectors)
 
         video_index = VideoIndex(index=index, chunks=chunks)
-        self.storage.save(video_id, index, chunks, title)
+        self.storage.save(
+            video_id,
+            index,
+            chunks,
+            title,
+            source_type=source_type,
+            has_timestamps=has_timestamps,
+        )
         self._loaded_indexes[video_id] = video_index
         return video_index
 
+    @traceable(name="retrieve_transcript_chunks", run_type="retriever")
     def retrieve(self, video_id: str, question: str, top_k: int) -> list[RetrievedChunk]:
         if self.settings.retrieval_mode == "keyword":
             return self._retrieve_keyword(video_id, question, top_k)
@@ -225,7 +237,7 @@ class RAGPipeline:
     @staticmethod
     def _format_transcript(
         segments: list[TranscriptSegment],
-    ) -> tuple[str, list[float], list[float], list[int]]:
+    ) -> tuple[str, list[float | None], list[float | None], list[int]]:
         lines: list[str] = []
         starts: list[float] = []
         ends: list[float] = []
@@ -233,7 +245,8 @@ class RAGPipeline:
         cursor = 0
 
         for segment in segments:
-            line = f"[{format_timestamp(segment.start)}] {segment.text}"
+            timestamp = f"[{format_timestamp(segment.start)}] " if segment.start is not None else ""
+            line = f"{timestamp}{segment.text}"
             offsets.append(cursor)
             starts.append(segment.start)
             ends.append(segment.end)
